@@ -170,13 +170,6 @@ async def get_admin_user(user: User = Depends(get_current_user)) -> User:
     return user
 
 # ─── App ──────────────────────────────────────────────────────────────────────
-@asynccontextmanager
-async def lifespan(api: FastAPI):
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    yield
-    await engine.dispose()
-
 router = APIRouter(tags=["auth"])
 
 # ─── Auth Routes ──────────────────────────────────────────────────────────────

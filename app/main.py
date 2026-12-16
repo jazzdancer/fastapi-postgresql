@@ -8,10 +8,11 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from app.config import get_settings
-from app.database import init_db
+from app.database import init_db, Base, engine
 from app.logging_config import configure_logging, request_id_ctx
 from app.redis_client import close_redis
 from app.routers import health, items, auth
+import app.models
 
 settings = get_settings()
 configure_logging(settings.log_level)
@@ -28,7 +29,9 @@ async def _init_db_with_retry(attempts: int = 5, delay: float = 2.0) -> None:
     """
     for attempt in range(1, attempts + 1):
         try:
-            await init_db()
+            #await init_db()
+            async with engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
             logger.info("database initialized")
             return
         except Exception:
