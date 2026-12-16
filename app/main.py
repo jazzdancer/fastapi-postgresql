@@ -11,7 +11,7 @@ from app.config import get_settings
 from app.database import init_db
 from app.logging_config import configure_logging, request_id_ctx
 from app.redis_client import close_redis
-from app.routers import health, items
+from app.routers import health, items, auth
 
 settings = get_settings()
 configure_logging(settings.log_level)
@@ -96,3 +96,4 @@ async def request_context(request: Request, call_next):
 
 app.include_router(health.router)
 app.include_router(items.router)
+app.include_router(auth.router)
