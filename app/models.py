@@ -32,6 +32,7 @@ class User(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+    admission_year: Mapped[int] = mapped_column(Integer, default=2027, server_default="2027", nullable=False)
 
 class RevokedToken(Base):
     __tablename__ = "revoked_tokens"
@@ -39,5 +40,5 @@ class RevokedToken(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     jti: Mapped[str] = mapped_column(String(255), unique=True, index=True, nullable=False)
     revoked_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now()
+        DateTime(timezone=True), server_default=func.now(), nullable=True
     )

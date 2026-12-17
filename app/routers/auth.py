@@ -98,6 +98,7 @@ class UserResponse(BaseModel):
     is_active: bool
     is_admin: bool
     created_at: datetime
+    admission_year: int
 
 # ─── Auth Helpers ─────────────────────────────────────────────────────────────
 def create_token(data: dict, expires_delta: timedelta) -> str:
