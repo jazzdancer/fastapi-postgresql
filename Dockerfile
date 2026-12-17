@@ -11,6 +11,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
 
+COPY alembic.ini .
+COPY ./alembic ./alembic
+
 # Railway/most platforms inject $PORT at runtime; default to 8000 locally.
 ENV PORT=8000
 EXPOSE 8000
