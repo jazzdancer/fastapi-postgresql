@@ -16,6 +16,8 @@ import re
 
 from dotenv import load_dotenv
 
+from app.models import User, RevokedToken
+
 # ─── Config ───────────────────────────────────────────────────────────────────
 load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite+aiosqlite:///./auth.db")
@@ -41,27 +43,6 @@ bearer = HTTPBearer(auto_error=False)
 # ─── Database ─────────────────────────────────────────────────────────────────
 engine = create_async_engine(DATABASE_URL, echo=False)
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
-
-class Base(DeclarativeBase):
-    pass
-
-class User(Base):
-    __tablename__ = "users"
-    id = Column(Integer, primary_key=True, index=True)
-    email = Column(String(255), unique=True, index=True, nullable=False)
-    username = Column(String(100), unique=True, index=True, nullable=False)
-    hashed_password = Column(String(255), nullable=False)
-    full_name = Column(String(200), default="")
-    is_active = Column(Boolean, default=True)
-    is_admin = Column(Boolean, default=False)
-    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
-    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
-
-class RevokedToken(Base):
-    __tablename__ = "revoked_tokens"
-    id = Column(Integer, primary_key=True)
-    jti = Column(String(255), unique=True, index=True, nullable=False)
-    revoked_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
 # ─── Schemas ──────────────────────────────────────────────────────────────────
 class RegisterRequest(BaseModel):
